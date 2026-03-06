@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基于风险场的无信号十字路口交通仿真</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>基于风险场理论的无信号十字路口交通仿真</h1>
+    <p>场景：每个进口道 3 条机动车道 + 1 条非机动车道，支持跟驰、换道与冲突避让。</p>
+  </header>
+
+  <section class="controls">
+    <label>机动车生成率
+      <input id="carSpawn" type="range" min="0.05" max="0.9" step="0.01" value="0.35" />
+      <span id="carSpawnVal">0.35</span>
+    </label>
+    <label>非机动车生成率
+      <input id="bikeSpawn" type="range" min="0.01" max="0.5" step="0.01" value="0.12" />
+      <span id="bikeSpawnVal">0.12</span>
+    </label>
+    <label>风险权重
+      <input id="riskWeight" type="range" min="0" max="4" step="0.1" value="1.8" />
+      <span id="riskWeightVal">1.8</span>
+    </label>
+    <button id="toggleBtn">暂停</button>
+    <button id="resetBtn">重置</button>
+  </section>
+
+  <main>
+    <canvas id="simCanvas" width="1100" height="820"></canvas>
+    <aside class="panel">
+      <h2>实时指标</h2>
+      <ul>
+        <li>机动车数量：<span id="carCount">0</span></li>
+        <li>非机动车数量：<span id="bikeCount">0</span></li>
+        <li>平均速度：<span id="avgSpeed">0</span> m/s</li>
+        <li>平均风险：<span id="avgRisk">0</span></li>
+      </ul>
+      <p class="hint">说明：红色越深代表局部风险场越高，车辆会通过减速、让行或换道降低风险。</p>
+    </aside>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>
